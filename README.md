@@ -173,19 +173,3 @@ npm install            # 安装 sherpa-onnx-node（按平台自动选择二进�
 
 ---
 
-## 维护者说明（发布到 GitHub）
-
-1. 本目录已初始化 git 并完成首次提交，直接添加远端并推送：
-
-```bash
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git push -u origin main
-```
-
-> 首次提交的作者是占位身份（不含任何个人邮箱）。如需显示为你本人，可在推送前执行：
-> `git config user.name "<你的名字>" && git config user.email "<你的 GitHub noreply 邮箱>" && git commit --amend --reset-author --no-edit`。
-> 不想暴露个人邮箱？用 GitHub 的 noreply 地址（Settings → Emails → Keep my email addresses private 下方那串）。
-
-2. **不要**提交：`.env`、`config.json`、`records/`、`stt/models/`、`stt/node_modules/`（已在 `.gitignore` 中）。
-3. 不推荐使用 GitHub Pages：Pages 只有静态页面，AI 功能依赖本地转发脚本；如需在线试用仅前端功能可自行开启。
-4. 更新框架：替换 `app/`、`server.mjs`、启动脚本即可；用户保留自己的 `.env`、题库与 `records/`。
