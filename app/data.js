@@ -1,0 +1,66 @@
+// IELTS 口语练习 — 模式标签与话题题库（纯数据）。
+window.IELTS_MODES = [
+  { value: 'Part 1', label: 'Part 1' },
+  { value: 'Part 2', label: 'Part 2' },
+  { value: 'Part 3', label: 'Part 3' },
+  { value: 'Listening', label: 'Listening' },
+  { value: 'Vocab', label: 'Vocab' },
+  { value: 'Pronunciation', label: 'Pronunciation' },
+  { value: 'Fluency', label: 'Fluency' },
+  { value: 'Grammar', label: 'Grammar' },
+  { value: 'Spelling', label: 'Spelling' },
+  { value: 'Mock', label: 'Mock' },
+];
+
+window.IELTS_TOPIC_BANK = {
+  'Part 1': [
+    { topic: 'Hometown', sample: 'Where do you live now, and what do you like most about the place?' },
+    { topic: 'Work', sample: 'Do you work or are you a student?' },
+    { topic: 'Study', sample: 'What subject are you studying, and why did you choose it?' },
+    { topic: 'Food', sample: 'What kind of food do you enjoy eating?' },
+    { topic: 'Reading', sample: 'Do you prefer reading books or articles online?' },
+    { topic: 'Music', sample: 'What kind of music do you usually listen to?' },
+    { topic: 'Technology', sample: 'What piece of technology do you use most often?' },
+    { topic: 'Family', sample: 'How much time do you spend with your family?' },
+    { topic: 'Friends', sample: 'Do you prefer spending time with a few close friends or many friends?' },
+    { topic: 'Travel', sample: 'Do you enjoy travelling? Why or why not?' },
+    { topic: 'Shopping', sample: 'Do you prefer shopping online or in stores?' },
+    { topic: 'Transportation', sample: 'How do you usually travel around your city?' },
+    { topic: 'Daily Routine', sample: 'What is your daily routine like?' },
+    { topic: 'Sports', sample: 'Do you play any sports or do any exercise regularly?' },
+    { topic: 'Weather', sample: 'What kind of weather do you like best?' },
+    { topic: 'Photography', sample: 'Do you enjoy taking photos? Why?' },
+    { topic: 'Social Media', sample: 'How much time do you spend on social media?' },
+    { topic: 'Books', sample: 'What kind of books do you like to read?' },
+    { topic: 'Movies', sample: 'Do you prefer watching movies at home or in the cinema?' },
+    { topic: 'Languages', sample: 'Why are you learning English?' },
+  ],
+  'Part 2': [
+    { topic: 'A useful skill', sample: 'Describe a useful skill you have learned (e.g. cooking, driving).' },
+    { topic: 'A person you admire', sample: 'Describe a person you admire. You should say who they are, how you know them, and why you admire them.' },
+    { topic: 'A memorable trip', sample: 'Describe a memorable trip you have taken. You should say where you went, who you went with, and why it was memorable.' },
+    { topic: 'A difficult decision', sample: 'Describe a difficult decision you once made. You should say what it was, why it was difficult, and what happened as a result.' },
+    { topic: 'A successful business', sample: 'Describe a successful small business you know. You should say what it is, how you know it, and why it is successful.' },
+    { topic: 'A useful piece of technology', sample: 'Describe a useful piece of technology you use. You should say what it is, how you use it, and why it is useful.' },
+    { topic: 'A book you enjoyed', sample: 'Describe a book you enjoyed reading. You should say what it was about, when you read it, and why you enjoyed it.' },
+    { topic: 'An important historical place', sample: 'Describe an important historical place in your country. You should say where it is, what it is, and why it is important.' },
+  ],
+  'Part 3': [
+    { topic: 'Education', sample: 'How has technology changed education in your country?' },
+    { topic: 'Technology', sample: 'Do you think technology makes people more or less social?' },
+    { topic: 'Environment', sample: 'What can individuals do to help protect the environment?' },
+    { topic: 'Government', sample: 'Should governments invest more in public transport? Why?' },
+    { topic: 'Business', sample: 'Why do some small businesses succeed while others fail?' },
+    { topic: 'Culture', sample: 'How is your country\u2019s culture changing with globalization?' },
+    { topic: 'Globalization', sample: 'What are the main advantages and disadvantages of globalization?' },
+    { topic: 'Social Change', sample: 'How have family roles changed in your country over the last 30 years?' },
+  ],
+};
+
+window.IELTS_SCORE_FIELDS = [
+  { key: 'fluency', label: 'Fluency & Coherence' },
+  { key: 'lexical', label: 'Lexical Resource' },
+  { key: 'grammar', label: 'Grammar' },
+  { key: 'pronunciation', label: 'Pronunciation' },
+  { key: 'overall', label: 'Overall' },
+];

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IELTS 词汇听写</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">📖 IELTS 词汇听写</div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="practice">新练习</button>
+      <button class="tab" data-tab="listening">听力听写</button>
+      <button class="tab" data-tab="history">历史记录</button>
+    </nav>
+    <div class="actions">
+      <button id="btn-export" class="ghost">导出备份</button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main>
+    <!-- 新练习 -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="card">
+        <div class="field">
+          <label>练习模式</label>
+          <div class="chips" id="mode-chips"></div>
+        </div>
+
+        <!-- 口语题库出题流程（Part 1/2/3） -->
+        <div id="speak-flow" class="field hidden">
+          <div class="row speak-topic-row">
+            <span class="speak-topic-label">话题</span>
+            <select id="speak-topic-pick" title="选择话题（默认按顺序遍历全部话题）"></select>
+          </div>
+          <div class="listen-progress">
+            <span id="speak-progress"></span>
+            <span id="speak-topic"></span>
+          </div>
+          <div id="speak-cue" class="speak-cue"></div>
+        </div>
+
+        <div class="field" id="question-field">
+          <label for="question">题目 / 问题</label>
+          <div class="row">
+            <input id="question" type="text" placeholder="粘贴考官的问题，或从右侧题库选题…">
+            <select id="topic-pick" title="从题库选题"></select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>用户录音（可回放，可重新录音覆盖）</label>
+          <div class="recorder">
+            <button id="btn-record" class="record">🎙 开始录音</button>
+            <span id="record-timer" class="timer">00:00</span>
+            <span id="record-duration" class="timer hidden"></span>
+            <audio id="audio-preview" controls class="hidden"></audio>
+            <button id="btn-rerecord" class="ghost hidden">重新录音覆盖</button>
+          </div>
+          <p class="hint" id="stt-hint">停止录音后自动本地离线转写（约几秒）…</p>
+        </div>
+
+        <!-- 作答区：未录音时隐藏（仅显示题目 + 录音按钮） -->
+        <div id="speak-answer-sections">
+          <div class="field">
+            <label for="transcript">转写文本（可编辑）</label>
+            <textarea id="transcript" rows="6" placeholder="录音会自动转成英文文字；STT 不准时可手动改正，或直接手动输入你的作答…"></textarea>
+          </div>
+
+          <div class="field">
+            <label>自动评分</label>
+            <div class="row">
+              <button id="btn-score" class="primary" type="button">✨ 自动评分 + 修改版（7.0）</button>
+              <span id="score-status" class="status"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>分数（自动回填，也可手动改，0–9）</label>
+            <div class="scores" id="scores"></div>
+          </div>
+
+          <div class="field">
+            <label for="model-answer">修改版（基于你的作答的 7.0 版本，可编辑）</label>
+            <textarea id="model-answer" rows="6" placeholder="点「自动评分」后，这里会基于你的作答修正语法/单词错误，生成 7.0 版本…"></textarea>
+            <div class="row" style="margin-top:8px">
+              <button id="btn-ai-demo" class="ghost" type="button">🔊 AI 示范音频</button>
+              <span id="ai-demo-status" class="status"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>词汇笔记（英文释义，无需翻译）</label>
+            <div id="vocab-notes" class="vocab-notes"></div>
+          </div>
+        </div>
+
+        <div class="field actions-row">
+          <button id="btn-save" class="primary">保存记录</button>
+          <button id="btn-clear" class="ghost">清空</button>
+          <button id="btn-cancel-edit" class="ghost hidden">取消编辑</button>
+          <span id="save-status" class="status"></span>
+        </div>
+
+        <!-- 口语题库操作选项 -->
+        <div id="speak-actions" class="field hidden">
+          <div class="speak-actions-row">
+            <button id="btn-speak-prev" class="ghost">上一题</button>
+            <button id="btn-speak-next" class="primary">下一题</button>
+            <div class="speak-switch">
+              <span class="speak-switch-label">切换</span>
+              <button class="ghost" data-speak-part="Part 1">Part 1</button>
+              <button class="ghost" data-speak-part="Part 2">Part 2</button>
+              <button class="ghost" data-speak-part="Part 3">Part 3</button>
+            </div>
+            <button id="btn-speak-retry" class="ghost">重新回答本题</button>
+            <button id="btn-speak-mine" class="ghost">查看我的题库范文</button>
+          </div>
+          <div id="speak-mine-panel" class="speak-mine-panel hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 听力听写 -->
+    <section id="tab-listening" class="tab-panel hidden">
+      <div class="card">
+        <div class="field" id="listen-setup-field">
+          <label>词库 / 分组</label>
+          <div class="listen-setup-grid">
+            <select id="listen-bank" title="词库"></select>
+            <select id="listen-group" title="分组"></select>
+            <div class="listen-setup-actions">
+              <div class="listen-setup-left">
+                <select id="listen-count" title="本次词数">
+                  <option value="10">10 词</option>
+                  <option value="20">20 词</option>
+                  <option value="30">30 词</option>
+                  <option value="50" selected>50 词</option>
+                </select>
+                <select id="listen-order" title="出题顺序">
+                  <option value="random" selected>随机</option>
+                  <option value="seq">顺序</option>
+                </select>
+                <button id="btn-listen-reset" class="ghost" title="清空当前词库分组的批次断点，从头开始">🔄 重置进度</button>
+              </div>
+              <div class="listen-setup-right">
+                <button id="btn-listen-view-wrong" class="ghost hidden">📋 查看错题列表</button>
+                <button id="btn-listen-start" class="primary">▶ 开始听写</button>
+              </div>
+            </div>
+          </div>
+          <p class="hint" id="listen-stats"></p>
+          <p class="hint">听发音 → 拼出单词 → 回车检查。可重播、慢速；点「提示」显示释义/音标。答错的词自动进错题本（拼对累计 5 次才移出）。</p>
+        </div>
+
+        <div id="listen-play" class="field hidden">
+          <div class="listen-progress">
+            <span id="listen-progress-text">第 1 / 20 词</span>
+            <span id="listen-accuracy">正确 0 · 0%</span>
+          </div>
+          <div class="listen-word-row">
+            <button id="btn-listen-play" class="listen-play-btn">🔊 播放</button>
+            <button id="btn-listen-slow" class="ghost" title="慢速">🐢</button>
+            <button id="btn-listen-hint" class="ghost" title="释义提示">💡</button>
+            <input id="listen-input" type="text" placeholder="输入你听到的单词，回车检查…" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button id="btn-listen-check" class="primary">检查</button>
+            <button id="btn-listen-next" class="ghost hidden">下一词 ⏎</button>
+          </div>
+          <p id="listen-hint-text" class="listen-hint hidden"></p>
+          <p id="listen-feedback" class="listen-feedback"></p>
+        </div>
+
+        <div id="listen-done" class="field hidden">
+          <h3 class="listen-result-title">本轮完成 ✅</h3>
+          <p id="listen-summary"></p>
+          <div id="listen-wrong-list" class="listen-wrong"></div>
+          <div class="actions-row">
+            <button id="btn-listen-review" class="primary hidden">复习错词</button>
+            <button id="btn-listen-again" class="ghost">再来一轮</button>
+            <button id="btn-listen-save" class="ghost">保存记录</button>
+            <span id="listen-save-status" class="status"></span>
+          </div>
+        </div>
+
+        <!-- 错题列表视图 -->
+        <div id="listen-wrong-view" class="field hidden">
+          <div class="listen-wrong-head">
+            <h3 class="listen-result-title">📋 错题列表</h3>
+            <button id="btn-wrong-back" class="ghost">← 返回听写</button>
+          </div>
+          <div class="wrong-controls">
+            <select id="wrong-filter-bank" title="按词库筛选"></select>
+            <select id="wrong-sort" title="排序">
+              <option value="wrong" selected>按错误次数</option>
+              <option value="recent">按最近错误时间</option>
+              <option value="alpha">按字母</option>
+            </select>
+            <input id="wrong-search" type="text" placeholder="搜索单词或中文释义…">
+          </div>
+          <div class="wrong-table">
+            <div class="wrong-tr wrong-thead">
+              <span>单词</span><span>中文释义</span><span>正确进度</span><span>累计错误</span><span>所属词库</span><span></span>
+            </div>
+            <div id="wrong-rows"></div>
+          </div>
+          <p id="wrong-empty" class="empty hidden">当前词库没有错题 🎉</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 历史记录 -->
+    <section id="tab-history" class="tab-panel hidden">
+      <div class="history-controls">
+        <select id="filter-mode"><option value="">全部模式</option></select>
+        <input id="search" type="text" placeholder="搜索题目或作答…">
+        <span id="record-count" class="count"></span>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="/data.js"></script>
+  <script src="/wordbanks-data.js"></script>
+  <script src="/speaking-data.js"></script>
+  <script src="/app.js"></script>
+  <footer class="foot">v17 · 口语卡片回看回放 · 修改版 7.0 · 词汇笔记</footer>
+</body>
+</html>

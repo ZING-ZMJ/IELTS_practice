@@ -1,0 +1,8 @@
+{
+  "name": "ielts-stt",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "sherpa-onnx-node": "1.13.8"
+  }
+}

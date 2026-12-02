@@ -1,0 +1,46 @@
+{
+  "_说明_1": "把 speaking 段另存为 app/speaking-data.js，内容为：window.SPEAKING_BANK = { 你的 speaking 对象 };",
+  "_说明_2": "把 wordbanks 数组另存为 app/wordbanks-data.js，内容为：window.WORD_BANKS = [ 你的词库数组 ];",
+  "_说明_3": "part2.points 请按原样保留：3 个以 '- ' 开头的要点 + 最后一句 'And explain …'。",
+  "_说明_4": "wordbanks 条目可选字段：ipa（音标）、syn（同义替换）、p（出现篇章）、n（篇数）、st（考核状态/备注）；均可省略。",
+  "speaking": {
+    "part1": [
+      { "section": "示例", "topic": "Hometown", "q": "Where is your hometown?" },
+      { "section": "示例", "topic": "Hometown", "q": "What do you like most about your hometown?" }
+    ],
+    "part2": [
+      {
+        "section": "示例",
+        "num": "1",
+        "topic": "难忘的旅行",
+        "cue": "Describe a memorable trip you have taken",
+        "points": [
+          "- Where you went",
+          "- Who you went with",
+          "- What you did there",
+          "And explain why it was memorable"
+        ],
+        "part3": [
+          "Why do people like travelling?",
+          "What are the benefits of travelling abroad?"
+        ]
+      }
+    ]
+  },
+  "wordbanks": [
+    {
+      "id": "my-bank",
+      "label": "我的词库",
+      "count": 2,
+      "unique": 2,
+      "groups": [
+        { "id": "A", "label": "A", "count": 1 },
+        { "id": "B", "label": "B", "count": 1 }
+      ],
+      "words": [
+        { "w": "apple", "m": "n. 苹果", "g": "A" },
+        { "w": "beach", "m": "n. 海滩", "g": "B" }
+      ]
+    }
+  ]
+}
