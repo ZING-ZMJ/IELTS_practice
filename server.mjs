@@ -33,6 +33,7 @@ const HOST = '127.0.0.1';
 const PORT = Number(process.env.PORT || 8787);
 const MAX_BODY = 30 * 1024 * 1024; // 30MB（含 base64 音频）
 const NO_OPEN = process.argv.includes('--no-open');
+const LOG_REQUESTS = process.env.LOG_REQUESTS === '1'; // 默认关闭访问日志，排查问题时可开启
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -359,7 +360,7 @@ const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${HOST}:${PORT}`);
   const p = url.pathname;
   const method = req.method || 'GET';
-  if (!p.startsWith('/records/audio/')) {
+  if (LOG_REQUESTS && !p.startsWith('/records/audio/')) {
     const ua = String(req.headers['user-agent'] || '').slice(0, 90);
     console.log(new Date().toISOString(), method, p, '| UA:', ua);
   }
