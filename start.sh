@@ -64,4 +64,14 @@ if [ -z "$NODE" ]; then
 fi
 
 echo "请在浏览器打开：http://127.0.0.1:8787"
+# 首次运行：自动安装语音转写（引擎 + 模型，约 270MB）
+if [ ! -f "stt/models/model.int8.onnx" ] || [ ! -d "stt/node_modules/sherpa-onnx-node" ]; then
+  if [ "${SKIP_STT:-}" != "1" ]; then
+    echo "首次运行：正在安装语音转写（引擎 + 模型，约 270MB，仅此一次）…"
+    if ! bash stt/install.sh; then
+      echo "语音转写安装失败，可稍后运行 stt/install.sh；先启动 App（可手动输入作答）。"
+    fi
+  fi
+fi
+
 exec "$NODE" server.mjs --no-open "$@"

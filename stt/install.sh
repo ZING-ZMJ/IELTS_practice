@@ -15,7 +15,12 @@ if ! command -v npm >/dev/null 2>&1; then
 fi
 
 echo "正在安装 sherpa-onnx-node（约 33MB）…"
-npm install --no-audit --no-fund || exit 1
+CACHE="$(pwd)/.npm-cache"   # 使用本地缓存，避免受用户 ~/.npm 权限影响
+if ! npm install --no-audit --no-fund --cache "$CACHE"; then
+  echo "默认源安装失败，改用国内 npm 镜像重试…"
+  npm install --no-audit --no-fund --cache "$CACHE" --registry https://registry.npmmirror.com || exit 1
+fi
+rm -rf "$CACHE"
 
 echo "正在下载 SenseVoice 模型（约 240MB）…"
 ./download-models.sh

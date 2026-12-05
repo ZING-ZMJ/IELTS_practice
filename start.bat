@@ -8,7 +8,7 @@ set "NODE_DIR=runtime\node-%VER%-%NARCH%"
 set "NODE_EXE=%NODE_DIR%\node.exe"
 set "SHA=4a191082e9706866830379d577d2cc8a50c776fcd9436a8d061b063ed0d9a0e3"
 
-if exist "%NODE_EXE%" goto run
+if exist "%NODE_EXE%" goto stt
 
 echo 首次运行：正在下载 Node 运行时（约 36MB，仅此一次）...
 if not exist runtime mkdir runtime
@@ -28,6 +28,13 @@ tar -xf "%ZIP%" -C runtime 2>nul
 if not exist "%NODE_EXE%" powershell -NoProfile -Command "Expand-Archive -Path '%ZIP%' -DestinationPath 'runtime' -Force"
 del "%ZIP%" 2>nul
 if not exist "%NODE_EXE%" goto fail
+
+:stt
+if exist "stt\models\model.int8.onnx" if exist "stt\node_modules\sherpa-onnx-node" goto run
+if defined SKIP_STT goto run
+echo 首次运行：正在安装语音转写（约 270MB，仅此一次）...
+powershell -NoProfile -ExecutionPolicy Bypass -File "stt\install.ps1"
+if errorlevel 1 echo 语音转写安装失败（可稍后运行 stt\install.ps1），先启动 App...
 
 :run
 if exist "%NODE_EXE%" (
