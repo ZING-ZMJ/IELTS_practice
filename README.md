@@ -36,6 +36,25 @@
 
 > **（可选）自动语音转写**：默认录音后**不会**自动转写，可手动输入作答；需要自动转写时按「语音转写（可选）」一节安装（一次性，约 240MB）。未安装时页面会提示「语音模型未就绪」。
 
+## 第一次使用（重要）
+
+**macOS 用户**：双击 `start.command` 若弹出「Apple could not verify…」且只有 **Done / Move to Bin**（macOS 15 的默认行为），这不是病毒，按任一方式放行：
+
+- **推荐**：打开「终端」，执行（把路径换成你解压的文件夹）：
+
+  ```bash
+  cd 解压后的文件夹路径
+  xattr -dr com.apple.quarantine .
+  ./start.command
+  ```
+
+- 或：弹窗点 Done → 「系统设置 → 隐私与安全性」→ 拉到底部点「仍要打开」。
+- 放行一次后，之后可直接双击 `start.command`，不会再弹窗。
+
+**Windows 用户**：若出现 SmartScreen「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可。
+
+**Linux 用户**：在终端执行 `./start.sh` 即可（不会出现类似提示）。
+
 ## 配置 API
 
 1. 复制 `config.template.json` 为 `config.json`，填好 `apiKey` / `baseUrl` / `model`（`config.json` 与 `.env` 是你的**私密配置**，不要提交到仓库、不要发给别人）。
@@ -134,6 +153,7 @@ cd stt
 ## 常见问题
 
 - **双击启动脚本没反应 / 提示未找到 node**：首次运行会自动下载 Node（约 50MB，需联网）；若下载失败，可重试、换网络，或在 <https://nodejs.org> 手动安装 Node.js 18+。macOS 首次运行可能需在「系统设置 → 隐私与安全性」允许。
+- **macOS 提示「Apple could not verify…」且只有 Done / Move to Bin**：这是 Gatekeeper 对下载脚本的默认拦截，点 Done 后用终端执行 `xattr -dr com.apple.quarantine .` 再 `./start.command`，或在「系统设置 → 隐私与安全性」底部点「仍要打开」。详见上面「第一次使用（重要）」。
 - **评分报「未配置 DEEPSEEK_API_KEY」**：项目根目录缺少 `.env` 或 `DEEPSEEK_API_KEY` 为空，按「配置 API」填写后重启脚本。
 - **端口被占用**：`.env` 里加 `PORT=8788`（或终端 `PORT=8788 node server.mjs`），再用对应端口打开。
 - **录音不可用**：检查浏览器地址栏的麦克风权限，以及系统「隐私与安全性 → 麦克风」是否允许浏览器/终端。
