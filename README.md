@@ -1,6 +1,8 @@
 # IELTS 口语 + 听力练习（本地运行）
 
 > **Version 0.2** · 下载解压后双击启动即可，首次运行自动下载 Node（约 50MB）与语音转写引擎+模型（约 270MB），无需手动安装。
+>
+> 📦 **下载最新版**：<https://github.com/ZING-ZMJ/IELTS_practice/releases/latest>（该链接永远指向最新版本；仓库主页 Code → Download ZIP 下载的也是最新代码）
 
 一套**完全运行在自己电脑上**的雅思口语练习 + 听力单词听写工具：口语题库出题、录音、离线转写、AI 评分与修改版、听力听写与错题本、练习记录与导出。
 
@@ -29,7 +31,7 @@
 
 > **无需安装任何环境**：首次运行会自动下载 Node 运行时（约 50MB）与语音转写引擎+模型（约 270MB），仅首次；之后完全离线可用。不想要转写可加 `SKIP_STT=1` 跳过。
 
-1. **下载**：`git clone` 本仓库，或点右上角 *Code → Download ZIP* 解压。
+1. **下载**：到 [最新 Release](https://github.com/ZING-ZMJ/IELTS_practice/releases/latest) 下载 ZIP；或在仓库主页点 *Code → Download ZIP*（两者都是最新版）。
 2. **配置 API**：见下面「配置 API」（写入 `.env`）。
 3. **启动**：macOS 双击 `start.command`（会自动打开浏览器）；Linux/Windows 运行 `start.sh` / `start.bat`；也可以在终端执行 `node server.mjs`。
 4. **打开**：浏览器访问 <http://127.0.0.1:8787>。
