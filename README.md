@@ -1,5 +1,7 @@
 # IELTS 口语 + 听力练习（本地运行）
 
+> **Version 0.1** · 下载解压后双击启动即可，首次运行自动下载 Node 运行时（约 50MB），无需手动安装。
+
 一套**完全运行在自己电脑上**的雅思口语练习 + 听力单词听写工具：口语题库出题、录音、离线转写、AI 评分与修改版、听力听写与错题本、练习记录与导出。
 
 > 本项目是**本地工具**：下载后全部文件都在你自己的电脑上运行，不经过作者的任何服务器；作者拿不到你的任何数据。
@@ -25,7 +27,7 @@
 
 ## 快速开始
 
-> **先决条件：安装 Node.js 18+**（<https://nodejs.org>）。没有 Node 时，双击启动脚本会提示「未找到 node」。
+> **无需安装 Node**：首次运行启动脚本时会自动下载官方 Node 运行时（约 50MB，带进度与校验），之后完全离线可用。
 
 1. **下载**：`git clone` 本仓库，或点右上角 *Code → Download ZIP* 解压。
 2. **配置 API**：见下面「配置 API」（写入 `.env`）。
@@ -116,8 +118,7 @@ node server.mjs
 
 ```bash
 cd stt
-npm install            # 安装 sherpa-onnx-node（按平台自动选择二进制）
-./download-models.sh   # 下载 SenseVoice 模型（国内优先 hf-mirror，SHA-256 校验）
+./install.sh           # 用包内 Node 的 npm 安装引擎，并下载 SenseVoice 模型
 ```
 
 - `npm install` 慢可先切换镜像：`npm config set registry https://registry.npmmirror.com`
@@ -127,12 +128,12 @@ npm install            # 安装 sherpa-onnx-node（按平台自动选择二进�
 
 ## 平台支持
 
-- **macOS**：已验证（Apple Silicon 与 Intel 均可，需官方 Node.js 18+）。
-- **Linux / Windows**：提供 `start.sh` / `start.bat`（启动后手动打开 `http://127.0.0.1:8787`）；本地转写引擎与模型下载未在这些平台验证，可按需手动安装模型。
+- **macOS**：已验证（Apple Silicon 与 Intel 均支持，首次运行自动下载对应 Node）。
+- **Linux / Windows**：提供 `start.sh` / `start.bat`（首次运行自动下载对应平台 Node，启动后手动打开 `http://127.0.0.1:8787`）；本地转写引擎未在这些平台验证。
 
 ## 常见问题
 
-- **双击启动脚本没反应 / 提示未找到 node**：安装 Node.js 18+ 后重试；macOS 首次运行可能需在「系统设置 → 隐私与安全性」允许。
+- **双击启动脚本没反应 / 提示未找到 node**：首次运行会自动下载 Node（约 50MB，需联网）；若下载失败，可重试、换网络，或在 <https://nodejs.org> 手动安装 Node.js 18+。macOS 首次运行可能需在「系统设置 → 隐私与安全性」允许。
 - **评分报「未配置 DEEPSEEK_API_KEY」**：项目根目录缺少 `.env` 或 `DEEPSEEK_API_KEY` 为空，按「配置 API」填写后重启脚本。
 - **端口被占用**：`.env` 里加 `PORT=8788`（或终端 `PORT=8788 node server.mjs`），再用对应端口打开。
 - **录音不可用**：检查浏览器地址栏的麦克风权限，以及系统「隐私与安全性 → 麦克风」是否允许浏览器/终端。
@@ -152,6 +153,7 @@ npm install            # 安装 sherpa-onnx-node（按平台自动选择二进�
 ├── question.template.json    # 题库模板
 ├── .env.example              # .env 示例（复制为 .env 填写）
 ├── start.command  start.sh  start.bat
+├── runtime/                  # 首次运行时自动下载的 Node（约 187MB，可删除）
 ├── server.mjs                # 本地服务（仅 127.0.0.1）
 ├── app/                      # 网页
 │   ├── index.html  app.js  styles.css  data.js
